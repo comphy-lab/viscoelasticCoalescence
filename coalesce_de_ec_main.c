@@ -2,9 +2,9 @@
 #include "grid/tree-common.h"
 #include "navier-stokes/centered.h"
 #include "vof.h"
-#include "two-phase.h"
 #include "tension.h"
-#include "log-conform-ViscoElastic.h" // from https://github.com/comphy-lab/Viscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles
+#include "log-conform-ViscoElastic_new.h" // from https://github.com/comphy-lab/Viscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles
+#include "two-phaseVE.h"
 #include "tag.h"
 #include "navier-stokes/perfs.h"
 #include "profiling.h"
@@ -14,10 +14,10 @@
 
 
 // DIMENSIONLESS PARAMETERS
-#define Oh 0.01      // Ohnesorge number
-#define theta_f 1.1  // theta
-#define Deb 0.001    // Deborah number
-#define Ec 10.0      // Ec = GH/gamma
+#define Oh 0.004      // Ohnesorge number
+#define theta_f 1.1  // theta. 
+#define Deb 7.6    // Deborah number
+#define Ec 0.13      // Ec = GH/gamma
 #define END 0.05     // end time of simulation
 
 //maximum grid refinement
@@ -69,15 +69,9 @@ int main() {
 
 
 double geometry (double x, double y) {
-// To keep the box size the same for various values of theta_f, we rescale here by the base radius of the drop.
-// Data from the simulations are post-processed to be rescaled by the height at the center of the spherical cap H.
 
-  if (x < L0/2) {
-    return -y + (pow((1 - pow(sin(theta_f)*x, 2)),0.5) - cos(theta_f))/(sin(theta_f))+0.005; 
-  }
-  else {
-    return -y + (pow((1 - pow(sin(theta_f)*(x-L0), 2)),0.5) - cos(theta_f))/(sin(theta_f))+0.005;
-  }
+
+    // Define initial condition geometry here
 
 
 }
