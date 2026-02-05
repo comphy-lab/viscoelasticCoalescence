@@ -3,7 +3,7 @@
 #include "navier-stokes/centered.h"
 #include "vof.h"
 #include "tension.h"
-#include "log-conform-ViscoElastic_new.h" // from https://github.com/comphy-lab/Viscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles
+#include "log-conform-ViscoElastic_new.h" // from https://github.com/comphy-lab/Viscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles/blob/main/src-local/log-conform-viscoelastic.h
 #include "two-phaseVE.h"
 #include "tag.h"
 #include "navier-stokes/perfs.h"
